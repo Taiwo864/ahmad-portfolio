@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahmad Taiwo — Portfolio</title>
+  <meta name="description" content="Portfolio of Ahmad Taiwo — Graphic Designer & Web Developer" />
+
+  <!-- Tailwind CDN (quick setup) -->
+  <script>
+    // enable class-based dark mode for Tailwind CDN
+    tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {} },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 leading-relaxed">
+  <!-- Animated Decorative SVGs for Light Mode -->
+  <div class="corner-anim top-right" aria-hidden="true" style="z-index:0; position:fixed; top:32px; right:-40px;">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+      <ellipse cx="60" cy="60" rx="54" ry="38" fill="#c3f0fa" opacity="0.7"/>
+      <ellipse cx="80" cy="40" rx="18" ry="12" fill="#f0e7ff" opacity="0.5"/>
+      <circle cx="100" cy="20" r="10" fill="#38bdf8" opacity="0.4">
+        <animate attributeName="r" values="10;16;10" dur="3s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+  <div class="corner-anim bottom-left" aria-hidden="true" style="z-index:0; position:fixed; bottom:32px; left:-40px;">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+      <ellipse cx="60" cy="60" rx="54" ry="38" fill="#f0e7ff" opacity="0.7"/>
+      <ellipse cx="40" cy="80" rx="18" ry="12" fill="#c3f0fa" opacity="0.5"/>
+      <circle cx="20" cy="100" r="10" fill="#06b6d4" opacity="0.4">
+        <animate attributeName="r" values="10;16;10" dur="3s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed w-full z-40 bg-white/60 dark:bg-gray-900/60 backdrop-blur-md">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center">
+            <img src="images/logo-aa.svg" alt="Ahmad Taiwo logo" width="40" height="40" />
+          </div>
+          <span class="font-semibold">Ahmad Taiwo</span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#about" class="nav-link hover:underline">About</a>
+          <a href="#skills" class="nav-link hover:underline">Skills</a>
+          <a href="#projects" class="nav-link hover:underline">Projects</a>
+          <a href="#services" class="nav-link hover:underline">Services</a>
+          <a href="#blog" class="nav-link hover:underline">Blog</a>
+          <a href="#contact" class="nav-link hover:underline">Contact</a>
+          <button id="darkToggle" aria-pressed="false" class="ml-2 px-3 py-1 rounded-lg border">Dark</button>
+        </div>
+
+        <!-- mobile hamburger -->
+        <div class="md:hidden">
+          <button id="hamburger" aria-label="Open menu" aria-expanded="false" class="p-2 rounded-lg border">
+            <svg id="hamIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a href="#about" class="block px-3 py-2 rounded-md">About</a>
+          <a href="#skills" class="block px-3 py-2 rounded-md">Skills</a>
+          <a href="#projects" class="block px-3 py-2 rounded-md">Projects</a>
+          <a href="#services" class="block px-3 py-2 rounded-md">Services</a>
+          <a href="#blog" class="block px-3 py-2 rounded-md">Blog</a>
+          <a href="#contact" class="block px-3 py-2 rounded-md">Contact</a>
+          <button id="darkToggleMobile" class="w-full text-left px-3 py-2 rounded-md border">Toggle Dark</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-24">
+    <!-- HERO -->
+  <section id="home" class="max-w-6xl mx-auto p-6 lg:p-12 flex flex-col-reverse lg:flex-row items-center gap-10 hero-animate section-animate">
+      <div class="flex-1">
+  <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Hi, I'm <span class="text-sky-600 dark:text-teal-300">Ahmad Taiwo</span></h1>
+  <!-- <div class="mt-3 text-xl typewriter" id="typewriter" style="min-height:6em;white-space:pre-line;"></div> -->
+  <div class="mt-3 text-xl typewriter" id="typewriter" style="min-height:6em;white-space:pre-line;"></div>
+  <style>
+    .typewriter-cursor {
+      display: inline-block;
+      width: 1ch;
+      background: none;
+      color: var(--accent, #06b6d4);
+      animation: blink-caret 0.7s step-end infinite;
+    }
+    @keyframes blink-caret {
+      from, to { opacity: 0; }
+      50% { opacity: 1; }
+    }
+  </style>
+        <div class="mt-6 flex items-center gap-4">
+          <a href="#contact" class="inline-block px-5 py-3 rounded-lg shadow btn hire-animate cta-animate">Hire Me</a>
+        <style>
+        .typewriter {
+          font-family: inherit;
+          white-space: nowrap;
+          overflow: hidden;
+          border-right: 2px solid var(--accent, #06b6d4);
+          width: 0;
+          animation: typing 2.2s steps(30, end) 0.5s forwards, blink-caret 0.7s step-end infinite;
+        }
+        @keyframes typing {
+          from { width: 0 }
+          to { width: 100% }
+        }
+        @keyframes blink-caret {
+          from, to { border-color: transparent }
+          50% { border-color: var(--accent, #06b6d4); }
+        }
+        .btn.cta-animate {
+          animation: ctaPopIn 1.2s cubic-bezier(.4,0,.2,1) 0.8s both;
+        }
+        @keyframes ctaPopIn {
+          0% { opacity: 0; transform: scale(0.7) translateY(40px); }
+          80% { opacity: 1; transform: scale(1.08) translateY(-8px); }
+          100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        </style>
+        </div>
+      </div>
+
+      <div class="flex-1 flex justify-center lg:justify-end">
+  <img src="images/user.jpg" alt="Profile photo of Ahmad Taiwo" class="w-56 h-56 rounded-xl object-cover shadow-lg border" aria-label="Profile photo of Ahmad Taiwo" />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+  <section id="about" class="max-w-6xl mx-auto p-6 lg:p-12 bg-white dark:bg-gray-800 rounded-lg shadow-sm mt-6 section-animate">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+  <img src="images/user.jpg" alt="Ahmad Taiwo profile photo" class="w-40 h-40 rounded-lg object-cover" aria-label="Ahmad Taiwo profile photo" />
+        <div>
+          <h2 class="text-2xl font-semibold">About Me</h2>
+          <p class="mt-3 max-w-2xl">I'm Ahmad Taiwo, a multidisciplinary designer and web developer with experience building brand identities and responsive websites for small businesses and e-commerce. I focus on clean UI, usability, and measurable results.</p>
+          <div class="mt-4">
+            <a href="#" download class="inline-block px-4 py-2 rounded-md border hover:bg-sky-50 dark:hover:bg-gray-700">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+  <section id="skills" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6 section-animate">
+      <h3 class="text-xl font-semibold">Skills</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <!-- Skill card: Web Design -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.05s;">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Web Design skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="Web Design skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">Web Design</h4>
+            <span class="text-sm" style="display:flex;align-items:center;gap:6px;">
+              <span title="Web Design">🎨</span> 90%
+            </span>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+        <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="90%" style="width:0"><span class="skill-percent" style="position:absolute;right:8px;top:-22px;font-size:0.95em;color:#0ea5e9;"></span></div>
+          </div>
+        </div>
+        <!-- Skill card: Graphic Design -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.15s;">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Graphic Design skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="Graphic Design skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">Graphic Design</h4>
+            <span class="text-sm" style="display:flex;align-items:center;gap:6px;">
+              <span title="Graphic Design">🖌️</span> 95%
+            </span>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+        <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="95%" style="width:0"><span class="skill-percent" style="position:absolute;right:8px;top:-22px;font-size:0.95em;color:#0ea5e9;"></span></div>
+          </div>
+        </div>
+        <!-- Skill card: E-commerce -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.25s;">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="E-commerce skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="E-commerce skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">E-commerce</h4>
+            <span class="text-sm" style="display:flex;align-items:center;gap:6px;">
+              <span title="E-commerce">🛒</span> 85%
+            </span>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+        <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="85%" style="width:0"><span class="skill-percent" style="position:absolute;right:8px;top:-22px;font-size:0.95em;color:#0ea5e9;"></span></div>
+          </div>
+        </div>
+        <!-- Skill card: JavaScript -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.35s;">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="JavaScript skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="JavaScript skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">JavaScript</h4>
+            <span class="text-sm" style="display:flex;align-items:center;gap:6px;">
+              <span title="JavaScript">💻</span> 88%
+            </span>
+            <div class="skill-tooltip" style="display:none;position:absolute;top:-32px;right:0;background:#fff;padding:6px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);font-size:0.95em;z-index:10;">Expert in Figma, Adobe XD, and responsive layouts.</div>
+            <div class="skill-tooltip" style="display:none;position:absolute;top:-32px;right:0;background:#fff;padding:6px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);font-size:0.95em;z-index:10;">Branding, logo design, and creative direction.</div>
+            <div class="skill-tooltip" style="display:none;position:absolute;top:-32px;right:0;background:#fff;padding:6px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);font-size:0.95em;z-index:10;">Shopify, WooCommerce, and conversion optimization.</div>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+        <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="88%" style="width:0"><span class="skill-percent" style="position:absolute;right:8px;top:-22px;font-size:0.95em;color:#0ea5e9;"></span></div>
+            <div class="skill-tooltip" style="display:none;position:absolute;top:-32px;right:0;background:#fff;padding:6px 12px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);font-size:0.95em;z-index:10;">React, Vue, and interactive web apps.</div>
+          </div>
+        </div>
+        <!-- Skill card: PHP -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.45s;">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="PHP skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="PHP skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">PHP</h4>
+            <span class="text-sm">75%</span>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+            <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="75%" style="width:0"></div>
+          </div>
+        </div>
+        <!-- Skill card: Python -->
+  <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm skill-card card-animate" style="animation-delay:0.55s;">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80" alt="Python skill card" class="w-full h-32 object-cover rounded mb-4" aria-label="Python skill card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium">Python</h4>
+            <span class="text-sm">70%</span>
+          </div>
+          <div class="mt-3 h-2 bg-gray-200 rounded overflow-hidden">
+            <div class="h-full bg-sky-600 dark:bg-teal-400 skill-bar" data-width="70%" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+  <section id="projects" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6 section-animate">
+      <h3 class="text-xl font-semibold">Selected Projects</h3>
+      <p class="text-sm mt-1 text-gray-600 dark:text-gray-300">A curated selection of recent work.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <!-- Repeat project card 6 times -->
+        <!-- Project 1 -->
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card card-animate" style="animation-delay:0.05s;" aria-labelledby="p1">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" alt="Laptop Analytics" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p1" class="font-semibold">Ultimate-Tech</h4>
+            <p class="text-sm mt-2">Tech studio delivering 3D game development, custom software, mobile apps, UI/UX, cloud, and blockchain solutions for business growth.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="https://taiwo864.github.io/Ultimate-Tech" class="text-sm underline" target="_blank" rel="noopener">View</a>
+              <span class="text-xs text-gray-500">2025</span>
+            </div>
+          </div>
+        </article>
+
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card card-animate" style="animation-delay:0.15s;" aria-labelledby="p2">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Bootstrap Demo Hub" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p2" class="font-semibold">Bootstrap Demo Hub</h4>
+            <p class="text-sm mt-2">A showcase of Bootstrap-powered demos, templates, and UI components for fast web development.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="https://Taiwo864.github.io/bootstrap-demo-hub/" class="text-sm underline" target="_blank" rel="noopener">View</a>
+              <span class="text-xs text-gray-500">2025</span>
+            </div>
+          </div>
+        </article>
+
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card card-animate" style="animation-delay:0.25s;" aria-labelledby="p3">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="Code Monitor" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p3" class="font-semibold">Landing Page</h4>
+            <p class="text-sm mt-2">Marketing landing page with A/B-ready components and fast load times.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="#" class="text-sm underline">View</a>
+              <span class="text-xs text-gray-500">2024</span>
+            </div>
+          </div>
+        </article>
+
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card card-animate" style="animation-delay:0.35s;" aria-labelledby="p4">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Data Tunnel" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p4" class="font-semibold">Dashboard UI</h4>
+            <p class="text-sm mt-2">Admin dashboard for analytics and order management.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="#" class="text-sm underline">View</a>
+              <span class="text-xs text-gray-500">2023</span>
+            </div>
+          </div>
+        </article>
+
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card card-animate" style="animation-delay:0.45s;" aria-labelledby="p5">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="Circuit Board" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p5" class="font-semibold">Dr Appointment Platform</h4>
+            <p class="text-sm mt-2">Online doctor appointment platform with 24/7 support, expert care, instant video consultations, and health tips for a better wellness journey.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="https://taiwo864.github.io/Dr-appointment/" class="text-sm underline" target="_blank" rel="noopener">View</a>
+              <span class="text-xs text-gray-500">2024</span>
+            </div>
+          </div>
+        </article>
+
+  <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden project-card slide-in-left card-animate" style="animation-delay:0.55s;" aria-labelledby="p6">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="Surface Tablet" class="w-full h-40 object-cover rounded-t">
+          <div class="p-4">
+            <h4 id="p6" class="font-semibold">Tailwind Portfolio Project</h4>
+            <p class="text-sm mt-2">E-commerce demo built with Tailwind CSS, featuring product categories, flash sales, and interactive pages with responsive, utility-first design.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <a href="https://Taiwo864.github.io/TailwindProject" class="text-sm underline" target="_blank" rel="noopener">View</a>
+              <span class="text-xs text-gray-500">2024</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+  <section id="services" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6 section-animate">
+      <h3 class="text-xl font-semibold">Services</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+  <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm service-card slide-in-left card-animate" style="animation-delay:0.05s;">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Web Design" class="w-full h-28 object-cover rounded mb-3">
+          <h4 class="font-medium">Web Design</h4>
+          <p class="text-sm mt-2">Modern responsive websites focused on UX and performance.</p>
+        </div>
+  <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm service-card slide-in-left card-animate" style="animation-delay:0.15s;">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Branding" class="w-full h-28 object-cover rounded mb-3">
+          <h4 class="font-medium">Branding</h4>
+          <p class="text-sm mt-2">Logo systems, visual identity, and brand guidelines.</p>
+        </div>
+  <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm service-card slide-in-left card-animate" style="animation-delay:0.25s;">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="E-commerce Sites" class="w-full h-28 object-cover rounded mb-3">
+          <h4 class="font-medium">E-commerce Sites</h4>
+          <p class="text-sm mt-2">Shopify and custom e-commerce solutions that convert.</p>
+        </div>
+  <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm service-card slide-in-left card-animate" style="animation-delay:0.35s;">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80" alt="Business Growth" class="w-full h-28 object-cover rounded mb-3">
+          <h4 class="font-medium">Business Growth</h4>
+          <p class="text-sm mt-2">Strategy, analytics, and design to help grow your business.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+  <section id="testimonials" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6 section-animate">
+      <h3 class="text-xl font-semibold">Testimonials</h3>
+      <div class="relative mt-6">
+        <div id="testimonialSlider" class="overflow-hidden">
+          <!-- Testimonials will be rendered by JS -->
+        </div>
+        <div class="flex justify-center gap-2 mt-4">
+          <button class="testimonial-nav px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-dir="prev">&#8592; Prev</button>
+          <button class="testimonial-nav px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-dir="next">Next &#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG (placeholder) -->
+  <section id="blog" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6 section-animate">
+      <h3 class="text-xl font-semibold">Blog</h3>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-2">
+        <input id="blogSearch" type="text" placeholder="Search posts..." class="p-2 rounded border w-full sm:w-64" />
+        <div class="flex gap-2">
+          <button class="blog-filter px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-cat="all">All</button>
+          <button class="blog-filter px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-cat="design">Design</button>
+          <button class="blog-filter px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-cat="dev">Dev</button>
+          <button class="blog-filter px-3 py-1 rounded bg-sky-100 dark:bg-teal-900 text-sky-700 dark:text-teal-300" data-cat="tips">Tips</button>
+        </div>
+      </div>
+      <div id="blogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+        <!-- Blog posts will be rendered here by JS -->
+      </div>
+      <!-- Modal for blog preview -->
+      <div id="blogModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg max-w-lg w-full p-6 relative">
+          <button id="closeBlogModal" class="absolute top-2 right-2 text-xl font-bold">&times;</button>
+          <img id="modalImg" src="" alt="Blog image" class="w-full h-40 object-cover rounded mb-4" />
+          <h4 id="modalTitle" class="font-semibold text-lg"></h4>
+          <div id="modalTags" class="flex gap-2 mt-2"></div>
+          <p id="modalContent" class="mt-3 text-sm"></p>
+          <div class="mt-4 text-xs text-gray-500">By <span id="modalAuthor"></span> • <span id="modalDate"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="max-w-6xl mx-auto p-6 lg:p-12 mt-6">
+      <h3 class="text-xl font-semibold">Contact</h3>
+      <p class="text-sm mt-1 text-gray-600 dark:text-gray-300">Send me a message — I usually reply within 48 hours.</p>
+      <form id="contactForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in" aria-label="Contact form">
+        <label class="sr-only" for="name">Name</label>
+        <input id="name" name="name" required placeholder="Your name" class="p-3 rounded border" aria-label="Your name" />
+        <span id="nameError" class="text-xs text-red-500 col-span-2 hidden">Please enter your name.</span>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" class="p-3 rounded border" aria-label="Your email" />
+        <span id="emailError" class="text-xs text-red-500 col-span-2 hidden">Please enter a valid email.</span>
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="How can I help?" class="p-3 rounded border md:col-span-2" aria-label="Your message"></textarea>
+        <span id="messageError" class="text-xs text-red-500 col-span-2 hidden">Please enter your message.</span>
+        <button type="submit" id="contactSubmit" class="md:col-span-2 inline-block px-5 py-3 rounded-lg btn">Send Message</button>
+      </form>
+      <div id="contactSuccess" class="mt-6 flex flex-col items-center hidden animate-fade-in">
+        <svg width="48" height="48" fill="none" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#22c55e"/><path d="M14 25l7 7 13-13" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="mt-2 text-green-600 font-semibold">Message sent successfully!</div>
+      </div>
+      <div class="mt-6 text-sm text-gray-600 dark:text-gray-300">
+        <p>Or reach me on:</p>
+        <ul class="mt-2 space-y-1 flex flex-wrap gap-3">
+          <li><button class="contact-icon" data-copy="devdynamo70@gmail.com" title="Copy email"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M16 2H8a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2zm0 2v2H8V4h8zm4 4v12h-2V8h2zm-4 12H4V8h2v8a2 2 0 0 0 2 2h8v2zm-8-2V8h8v8H8z"/></svg> Email</button></li>
+          <li><button class="contact-icon" data-copy="+2349017896194" title="Copy phone"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1.003 1.003 0 0 1 1.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1C7.61 22 2 16.39 2 9.5a1 1 0 0 1 1-1H6.5a1 1 0 0 1 1 1c0 1.35.27 2.67.76 3.88a1.003 1.003 0 0 1-.21 1.11l-2.2 2.2z"/></svg> Phone</button></li>
+          <li><a href="https://www.facebook.com/DevDynamo001" class="footer-icon" target="_blank" rel="noopener" title="Facebook"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg> Facebook</a></li>
+          <li><a href="https://github.com/Taiwo864" class="footer-icon" target="_blank" rel="noopener" title="GitHub"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.371.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a></li>
+          <li><a href="https://www.instagram.com/devdynamo1" class="footer-icon" target="_blank" rel="noopener" title="Instagram"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.242 1.308 3.608.058 1.266.069 1.646.069 4.85s-.011 3.584-.069 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.242 1.246-3.608 1.308-1.266.058-1.646.069-4.85.069s-3.584-.011-4.85-.069c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.242-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.775.131 4.602.414 3.635 1.381c-.967.967-1.25 2.14-1.309 3.417C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.613.059 1.277.342 2.45 1.309 3.417.967.967 2.14 1.25 3.417 1.309C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.277-.059 2.45-.342 3.417-1.309.967-.967 1.25-2.14 1.309-3.417.059-1.281.072-1.69.072-7.613 0-5.923-.013-6.332-.072-7.613-.059-1.277-.342-2.45-1.309-3.417-.967-.967-2.14-1.25-3.417-1.309C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"/></svg> Instagram</a></li>
+          <li><a href="https://x.com/DevDynamo_TY" class="footer-icon" target="_blank" rel="noopener" title="X (Twitter)"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.53 3H21.5l-7.16 8.23L23 21h-6.07l-4.8-5.77L6.1 21H2.13l7.59-8.72L1 3h6.18l4.36 5.24L17.53 3zm-1.13 16h2.13l-5.98-6.97-1.41 1.62L16.4 19zm-9.9 0h2.13l2.13-2.44-2.13-2.44-2.13 2.44zm7.5-8.72l-1.41-1.62L7.6 5h-2.13l5.98 6.97z"/></svg> X</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 py-8 bg-white dark:bg-gray-800">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+  <a href="https://www.facebook.com/DevDynamo001" aria-label="Facebook profile" class="footer-icon" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+        </a>
+  <a href="https://github.com/Taiwo864" aria-label="GitHub profile" class="footer-icon" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.371.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+  <a href="https://www.instagram.com/devdynamo1" aria-label="Instagram profile" class="footer-icon" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.242 1.308 3.608.058 1.266.069 1.646.069 4.85s-.011 3.584-.069 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.242 1.246-3.608 1.308-1.266.058-1.646.069-4.85.069s-3.584-.011-4.85-.069c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.242-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.775.131 4.602.414 3.635 1.381c-.967.967-1.25 2.14-1.309 3.417C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.613.059 1.277.342 2.45 1.309 3.417.967.967 2.14 1.25 3.417 1.309C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.277-.059 2.45-.342 3.417-1.309.967-.967 1.25-2.14 1.309-3.417.059-1.281.072-1.69.072-7.613 0-5.923-.013-6.332-.072-7.613-.059-1.277-.342-2.45-1.309-3.417-.967-.967-2.14-1.25-3.417-1.309C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"/></svg>
+        </a>
+  <a href="https://wa.me/2349017896194" aria-label="WhatsApp contact" class="footer-icon" target="_blank" rel="noopener">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.298-.497.099-.198.05-.373-.025-.522-.075-.149-.669-1.611-.916-2.207-.242-.579-.487-.501-.669-.511-.173-.008-.373-.01-.572-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.348.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 2.003c-5.522 0-9.997 4.475-9.997 9.997 0 1.762.463 3.463 1.347 4.97l-1.429 5.221 5.342-1.405c1.472.805 3.13 1.26 4.737 1.26h.001c5.522 0 9.997-4.475 9.997-9.997s-4.475-9.997-9.997-9.997zm5.48 14.668c-.232.521-1.345 1.016-1.797 1.093-.462.075-.998.108-1.697-.118-.4-.124-1.021-.399-1.771-.781-3.076-1.205-5.02-4.01-5.166-4.21-.149-.198-1.233-1.64-1.233-3.137 0-1.497.792-2.237 1.08-2.534.272-.272.724-.397.924-.397.198 0 .272.002.372.014.124.018.29.021.372.297.149.373.497 1.29.547 1.388.05.099.074.223.025.322-.05.099-.074.223-.149.347-.075.124-.198.223-.297.347-.099.124-.198.248-.099.447.099.198.447.694.949 1.125.649.58 1.16.773 1.358.847.198.074.347.062.471-.087.124-.149.522-.596.66-.797.149-.198.298-.174.497-.099.198.075 1.258.596 1.462.697.198.099.322.149.372.248.05.099.05.571-.182 1.093z"/></svg>
+        </a>
+    <a href="https://x.com/DevDynamo_TY" aria-label="X (Twitter) profile" class="footer-icon" target="_blank" rel="noopener">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.53 3H21.5l-7.16 8.23L23 21h-6.07l-4.8-5.77L6.1 21H2.13l7.59-8.72L1 3h6.18l4.36 5.24L17.53 3zm-1.13 16h2.13l-5.98-6.97-1.41 1.62L16.4 19zm-9.9 0h2.13l2.13-2.44-2.13-2.44-2.13 2.44zm7.5-8.72l-1.41-1.62L7.6 5h-2.13l5.98 6.97z"/></svg>
+          </a>
+      </div>
+      <div class="flex flex-col items-center md:items-end gap-2 text-sm text-gray-500">
+        <div class="font-semibold text-gray-700 dark:text-gray-300">Building digital experiences with passion & precision.</div>
+        <div class="flex items-center gap-2">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          <span>Lagos, Nigeria</span>
+        </div>
+        <div>
+          <a href="mailto:devdynamo70@gmail.com" class="underline hover:text-sky-600">devdynamo70@gmail.com</a>
+        </div>
+  <div>© <span id="year"></span> Ahmad Taiwo — All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

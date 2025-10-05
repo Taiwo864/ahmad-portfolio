@@ -1,0 +1,381 @@
+/* Gradient background for light mode and animated SVGs */
+
+body.bg-gray-50 {
+  background: linear-gradient(80deg, #f8fafc 0%, #f0e7ff 50%, #c3f0fa 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+/* ...existing code... */
+.section-animate.visible {
+  opacity: 1 !important;
+}
+.card-animate.visible {
+  opacity: 1 !important;
+}
+
+/* Scroll entrance animation for main sections */
+.section-animate {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.section-animate.visible {
+  animation: sectionBounceIn 1s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes sectionBounceIn {
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Scroll entrance animation for cards */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in {
+  animation: fade-in 0.7s cubic-bezier(.4,0,.2,1);
+}
+.skill-card:hover,
+.project-card:hover,
+.service-card:hover,
+.blog-card:hover {
+  opacity: 1 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.18);
+  z-index: 4;
+  transition: transform 0.22s cubic-bezier(.4,0,.2,1), box-shadow 0.22s cubic-bezier(.4,0,.2,1);
+  animation: cardDance 0.7s cubic-bezier(.4,0,.2,1) !important;
+  transform: scale(1.2) rotate(0deg) !important;
+}
+/* Removed orphaned lines and fixed block syntax */
+@keyframes cardDance {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.2) rotate(-16deg); }
+  50% { transform: scale(1.2) rotate(16deg); }
+  80% { transform: scale(1.2) rotate(-16deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Animated skill progress bars */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in {
+  animation: fade-in 0.7s cubic-bezier(.4,0,.2,1);
+}
+.skill-bar {
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  background: linear-gradient(90deg, #38bdf8 0%, #06b6d4 60%, #22d3ee 100%);
+  box-shadow: 0 0 12px 2px rgba(6,182,212,0.18);
+  overflow: visible;
+}
+.skill-bar[data-width^="9"] { background: linear-gradient(90deg, #22c55e 0%, #38bdf8 100%); }
+.skill-bar[data-width^="8"] { background: linear-gradient(90deg, #fde047 0%, #38bdf8 100%); }
+.skill-bar[data-width^="7"] { background: linear-gradient(90deg, #f87171 0%, #38bdf8 100%); }
+.skill-bar[data-width^="6"] { background: linear-gradient(90deg, #f472b6 0%, #38bdf8 100%); }
+.skill-bar[data-width^="5"] { background: linear-gradient(90deg, #a78bfa 0%, #38bdf8 100%); }
+.skill-bar[data-width^="4"] { background: linear-gradient(90deg, #fbbf24 0%, #38bdf8 100%); }
+.skill-bar[data-width^="3"] { background: linear-gradient(90deg, #f87171 0%, #38bdf8 100%); }
+.skill-bar[data-width^="2"] { background: linear-gradient(90deg, #f472b6 0%, #38bdf8 100%); }
+.skill-bar[data-width^="1"] { background: linear-gradient(90deg, #a78bfa 0%, #38bdf8 100%); }
+.skill-bar[data-width^="0"] { background: linear-gradient(90deg, #fbbf24 0%, #38bdf8 100%); }
+.skill-bar .skill-highlight {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(6,182,212,0.18);
+  box-shadow: 0 0 16px 4px #38bdf8;
+  pointer-events: none;
+  transition: left 1.2s cubic-bezier(.4,0,.2,1);
+}
+.skill-percent.pop {
+  animation: popPercent 0.4s cubic-bezier(.4,0,.2,1);
+}
+@keyframes popPercent {
+  0% { transform: scale(1); }
+  60% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+/* Hero section entrance animation */
+
+/* Section entrance animation (0.6s) */
+.section-animate {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  animation: sectionFadeIn 0.6s cubic-bezier(.4,0,.2,1) 0.1s forwards;
+}
+@keyframes sectionFadeIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Button hover animation (0.6s) */
+button, .btn {
+  transition: background 0.6s cubic-bezier(.4,0,.2,1), color 0.6s cubic-bezier(.4,0,.2,1), box-shadow 0.6s cubic-bezier(.4,0,.2,1), transform 0.6s cubic-bezier(.4,0,.2,1);
+}
+button:hover, .btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 2px 8px 0 rgba(6,182,212,0.10);
+}
+
+/* Testimonials entrance animation */
+
+/* Use section-animate for testimonials too */
+/* Remove underline from all links by default */
+a {
+  text-decoration: none !important;
+}
+
+/* Custom styles (complements Tailwind) */
+:root{
+  --accent: #06b6d4; /* teal-ish */
+  --navy: #0f172a;
+}
+/* Footer icon size and hover effect */
+.footer-icon svg {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s;
+}
+.footer-icon:hover svg {
+  transform: scale(1.15) rotate(-8deg);
+  color: var(--accent);
+}
+html{scroll-behavior:smooth}
+
+/* Slight glass effect for header on supported browsers */
+header{backdrop-filter: blur(6px)}
+
+/* Focus rings for accessibility */
+:focus{outline: none}
+:focus-visible{outline: 3px solid rgba(6,182,212,0.2); outline-offset: 3px}
+
+/* Utility for reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 480px), (max-device-width: 480px) {
+  .section-animate,
+  .card-animate {
+    transition: opacity 0.3s, transform 0.3s;
+    animation-duration: 0.4s !important;
+  }
+  .skill-card:hover,
+  .project-card:hover,
+  .service-card:hover,
+  .blog-card:hover {
+    transform: scale(1.04) rotate(0deg);
+    box-shadow: 0 2px 6px 0 rgba(6,182,212,0.10);
+    animation: none !important;
+  }
+}
+
+/* Make images more consistent */
+img{display:block}
+
+/* Small responsive tweak for hero text */
+@media (min-width:1024px){
+  .hero-split { display:flex; gap:2rem }
+}
+
+/* Hover effect for mobile menu links */
+#mobileMenu a:hover {
+  background: var(--accent, #06b6d4);
+  color: #fff;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Improved nav link hover style for desktop and mobile */
+
+/* Only apply nav link styles to actual nav links, not logo/name */
+nav .nav-link,
+#mobileMenu a {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: #0ea5e9;
+  background: transparent;
+  transition: background 0.3s cubic-bezier(.4,0,.2,1), color 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s cubic-bezier(.4,0,.2,1), transform 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+
+nav .nav-link:hover,
+#mobileMenu a:hover {
+  color: #fff !important;
+  background: var(--accent, #06b6d4);
+  box-shadow: 0 2px 8px 0 rgba(6,182,212,0.10);
+  border-radius: 0.5rem;
+  transform: translateY(-2px) scale(1.04);
+}
+
+html.dark nav .nav-link,
+html.dark #mobileMenu a {
+  color: wheat !important;
+}
+html.dark nav .nav-link:hover,
+html.dark #mobileMenu a:hover {
+  color: #fff !important;
+  background: var(--accent, #06b6d4);
+  box-shadow: 0 2px 8px 0 rgba(6,182,212,0.15);
+  border-radius: 0.5rem;
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Always show background for .btn (e.g. Hire Me) */
+.btn,
+.btn:visited {
+  background: var(--accent, #06b6d4) !important;
+  color: #fff !important;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px 0 rgba(6,182,212,0.10);
+  transition: background 0.3s cubic-bezier(.4,0,.2,1), color 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s cubic-bezier(.4,0,.2,1), transform 0.2s cubic-bezier(.4,0,.2,1);
+}
+.btn:hover {
+  background: #0891b2 !important;
+  color: #fff !important;
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Button hover animation */
+button, .btn {
+  transition: background 0.3s cubic-bezier(.4,0,.2,1), color 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s cubic-bezier(.4,0,.2,1), transform 0.2s cubic-bezier(.4,0,.2,1);
+}
+button:hover, .btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 2px 8px 0 rgba(6,182,212,0.10);
+}
+
+/* Fallback for dark mode if Tailwind fails */
+html.dark body {
+  background: #111827 !important; /* fallback for bg-gray-900 */
+  color: #f3f4f6 !important;      /* fallback for text-gray-100 */
+}
+
+html.dark body,
+html.dark body p,
+html.dark body h1,
+html.dark body h2,
+html.dark body h3,
+html.dark body h4,
+html.dark body h5,
+html.dark body h6,
+html.dark body span,
+html.dark body li,
+html.dark body label {
+  color: #f3f4f6 !important;
+}
+
+html.dark a {
+  color: #38bdf8 !important; /* fallback for sky-400 */
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #d1d5db !important; /* fallback for gray-300 */
+}
+
+/* Fix card backgrounds and text contrast in dark mode */
+html.dark .bg-white,
+html.dark .rounded-lg,
+html.dark .shadow-sm,
+html.dark .p-4,
+html.dark .p-6 {
+  background: #1e293b !important; /* fallback for dark:bg-gray-800 */
+  color: #f3f4f6 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.18);
+}
+
+html.dark .text-sm,
+html.dark .text-xs {
+  color: #d1d5db !important;
+}
+
+html.dark .font-semibold,
+html.dark .font-medium {
+  color: #f3f4f6 !important;
+}
+
+/* Hire Me and Send Message buttons in dark mode: deep backgrounds, slightly different from section */
+html.dark .btn,
+html.dark .btn:visited {
+  background: #232946 !important; /* deep blue, distinct from #111827 and #1e293b */
+  color: #f3f4f6 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.18);
+}
+html.dark .btn:hover {
+  background: #1e293b !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.22);
+}
+html.dark button[type="submit"] {
+  background: #1e293b !important; /* slightly lighter than section bg */
+  color: #f3f4f6 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.18);
+}
+html.dark button[type="submit"]:hover {
+  background: #232946 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 8px 24px 0 rgba(6,182,212,0.22);
+}
+
+/* Hire Me button infinite scale+spin animation */
+.btn.hire-animate {
+  animation: hireSpinScale 0.6s linear infinite;
+}
+@keyframes hireSpinScale {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+/* Hire Me and Send Message buttons in dark mode: light background, dark text */
+html.dark .btn,
+html.dark .btn:visited,
+html.dark button[type="submit"] {
+  background: #f3f4f6 !important; /* light gray */
+  color: #0f172a !important; /* deep navy text */
+  box-shadow: 0 2px 8px 0 rgba(15,23,42,0.10);
+}
+html.dark .btn:hover,
+html.dark button[type="submit"]:hover {
+  background: #e5e7eb !important; /* slightly darker on hover */
+  color: #0f172a !important;
+}
+
+/* Deep input and textarea styles for contact section in dark mode */
+html.dark input,
+html.dark textarea {
+  background: #0f172a !important; /* deep slate-900 */
+  color: #f3f4f6 !important;
+  border-color: #334155 !important; /* slate-700 */
+  box-shadow: 0 1px 4px 0 rgba(15,23,42,0.15);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+html.dark input:focus,
+html.dark textarea:focus {
+  background: #1e293b !important; /* slightly lighter for focus */
+  border-color: #38bdf8 !important; /* sky-400 accent */
+  outline: none;
+}
