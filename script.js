@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var typewriter = document.getElementById('typewriter');
   if (typewriter) {
     var lines = [
-      "Graphic Designer | Web Developer",
-      "I craft modern, accessible, and visually engaging digital experiences — from brand identities to responsive websites that convert."
+      "Graphic Design | Web Development | Digital Solutions",
+      "Crafting modern, accessible, and visually engaging digital experiences — from brand identities to responsive websites that convert."
     ];
     var line = 0, char = 0;
     function typeNext() {
